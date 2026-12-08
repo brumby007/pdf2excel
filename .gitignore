@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+
+# 打包产物 / 二进制（不上传）
+dist/
+*.exe
+*.zip
+
+# 测试页面与测试数据（不上传）
+tests/
+test_pdfs/
+
+# 对话/记忆文件
+.workbuddy/
