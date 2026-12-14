@@ -12,6 +12,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/brumby007/pdf2excel?style=flat-square)](https://github.com/brumby007/pdf2excel/stargazers)
 [![GitHub last commit](https://img.shields.io/github/last-commit/brumby007/pdf2excel?style=flat-square)](https://github.com/brumby007/pdf2excel/commits/main)
 [![Python](https://img.shields.io/badge/Python-3.8--3.12-blue?style=flat-square)](https://www.python.org/)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 
 ![PDF2Excel 复杂 PDF 表格转 Excel 演示](assets/demo.svg)
@@ -75,6 +76,10 @@ python cli.py 输入文件夹 -o 输出文件夹 --auto-template
 ## English summary
 
 PDF2Excel is a local desktop and CLI tool for converting complex PDF tables into editable Excel files. It focuses on multi-level headers, merged cells, cross-page tables, reusable conversion templates, and character-level completeness checks. It supports Windows and Galaxy Kylin V10 packaging. Scanned image-only PDFs are not currently supported.
+
+## 许可证
+
+本项目采用 [GNU General Public License v3.0](LICENSE) 授权。
 
 ## 反馈与支持
 
