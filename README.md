@@ -13,6 +13,9 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/brumby007/pdf2excel?style=flat-square)](https://github.com/brumby007/pdf2excel/commits/main)
 [![Python](https://img.shields.io/badge/Python-3.8--3.12-blue?style=flat-square)](https://www.python.org/)
 
+
+![PDF2Excel 复杂 PDF 表格转 Excel 演示](assets/demo.svg)
+
 </div>
 
 ## 为什么做这个工具？
