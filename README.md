@@ -1,4 +1,86 @@
-# PDF 表格转 Excel
+<div align="center">
+
+<img src="assets/icon.png" width="96" alt="PDF2Excel icon">
+
+# PDF2Excel
+
+### 把复杂 PDF 表格，可靠地转成可编辑的 Excel
+
+面向财务报表、统计年鉴、政务公开表等“表头复杂、跨页续表、不能丢数据”的场景。  
+文件在本机处理，转换后还能逐字符核对有没有遗漏。
+
+[![GitHub stars](https://img.shields.io/github/stars/brumby007/pdf2excel?style=flat-square)](https://github.com/brumby007/pdf2excel/stargazers)
+[![GitHub last commit](https://img.shields.io/github/last-commit/brumby007/pdf2excel?style=flat-square)](https://github.com/brumby007/pdf2excel/commits/main)
+[![Python](https://img.shields.io/badge/Python-3.8--3.12-blue?style=flat-square)](https://www.python.org/)
+
+</div>
+
+## 为什么做这个工具？
+
+普通 PDF 转 Excel 工具遇到多级表头、合并单元格和跨页表格时，经常出现列错位、表头丢失、长数字变科学计数法等问题。PDF2Excel 的重点不是“随便转出来”，而是**尽量完整保留结构，并明确告诉你哪里可能有问题**。
+
+| 常见问题 | PDF2Excel 的处理方式 |
+|---|---|
+| 5～7 行多级表头、大量合并单元格 | 按表格线和文字位置重建结构，保留合并关系 |
+| 表格跨页、每页重复表头 | 自动识别续表，合并数据并去除重复表头 |
+| 身份证号、银行卡号被转成科学计数法 | 超长数字和前导 0 编号保持文本 |
+| 不知道转换有没有丢字 | 字符级校验，遗漏、错位、乱码位置标红 |
+| 每月都要处理同一种报表 | 保存转换模板，后续批量自动套用 |
+| 文件涉及内部数据，不想上传在线网站 | 桌面端本地处理，并支持命令行批量转换 |
+
+## 核心能力
+
+- **复杂表头识别**：支持多级表头、横向/纵向合并、栏次行和竖排汉字。
+- **跨页自动合并**：识别续表、重复表头、跨页分组和表尾合计/注释。
+- **可视化校对**：在预览中编辑单元格，调整表头行数，合并/拆分表格，删除行列。
+- **数据完整性校验**：生成“校验报告”工作表，核对 PDF 与 Excel 的字符数量和问题位置。
+- **识别置信度**：每个表格给出 0～100 分及扣分原因，方便优先检查低分表格。
+- **批量与模板**：拖入文件夹批量转换；同类报表可保存模板并自动匹配。
+- **双平台分发**：支持 Windows 10/11 和银河麒麟 V10（amd64）的免安装/安装包构建。
+
+> 当前版本处理带文字层的 PDF；扫描版 PDF（纯图片、无文字层）会被跳过。
+
+## 快速开始
+
+### 图形界面
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+拖入 PDF 或文件夹，检查识别结果后导出 Excel。
+
+### 命令行批量转换
+
+```bash
+python cli.py 输入文件夹 -o 输出文件夹
+python cli.py 输入文件夹 -o 输出文件夹 --auto-template
+```
+
+### Windows / 银河麒麟免安装版
+
+打包和分发方式见 [RELEASE.md](RELEASE.md)。免安装版包含独立运行时，目标电脑无需预装 Python。
+
+## 适合谁？
+
+- 需要整理财务、审计、统计、政务公开 PDF 表格的人
+- 经常批量处理格式相同报表的人
+- 对数据完整性要求高、不能接受“转换完再逐格猜”的人
+- 需要在 Windows 与银河麒麟环境中离线处理文件的人
+
+## English summary
+
+PDF2Excel is a local desktop and CLI tool for converting complex PDF tables into editable Excel files. It focuses on multi-level headers, merged cells, cross-page tables, reusable conversion templates, and character-level completeness checks. It supports Windows and Galaxy Kylin V10 packaging. Scanned image-only PDFs are not currently supported.
+
+## 反馈与支持
+
+遇到识别不准的表格，欢迎提交 Issue，并尽量附上可公开的样本 PDF、期望结果和实际结果。  
+如果这个工具帮你省下了手工整理表格的时间，欢迎点一个 **Star**，这会帮助更多有同样问题的人发现它。
+
+---
+
+## 详细说明
 
 ## 运行
     pip install -r requirements.txt
